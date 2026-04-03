@@ -12,3 +12,40 @@ public class FiapBankAtm {
         String primeiroNome = nomeCompleto.split(" ")[0];
 
         System.out.println("Bem-vindo(a), " + primeiroNome + "!");
+
+        // Senha forte
+        String senha;
+        String regex = "^(?=.*[0-9])(?=.*[A-Z])(?=.*[!@#$%^&*()\\-_+=?><]).{8,}$";
+
+        do {
+            System.out.print("Crie uma senha forte: ");
+            senha = scanner.nextLine();
+
+            if (!senha.matches(regex)) {
+                System.out.println("Senha fraca! Tente novamente.");
+            }
+
+        } while (!senha.matches(regex));
+
+        // Login
+        int tentativas = 0;
+        boolean acessoLiberado = false;
+
+        while (tentativas < 3) {
+            System.out.print("Digite sua senha: ");
+            String tentativa = scanner.nextLine();
+
+            if (tentativa.equals(senha)) {
+                acessoLiberado = true;
+                break;
+            } else {
+                tentativas++;
+                System.out.println("Senha incorreta!");
+            }
+        }
+
+        if (!acessoLiberado) {
+            System.out.println("ACESSO BLOQUEADO");
+            scanner.close();
+            return;
+        }
